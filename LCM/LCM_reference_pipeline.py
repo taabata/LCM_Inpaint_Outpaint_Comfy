@@ -23,14 +23,40 @@ import numpy as np
 import torch
 from transformers import CLIPImageProcessor, CLIPTextModel, CLIPTokenizer
 
-from diffusers import AutoencoderKL, ConfigMixin, DiffusionPipeline, SchedulerMixin, UNet2DConditionModel, logging
+from diffusers import AutoencoderKL, ConfigMixin, DiffusionPipeline, SchedulerMixin, logging
 from diffusers.configuration_utils import register_to_config
 from diffusers.image_processor import VaeImageProcessor, PipelineImageInput
 from diffusers.pipelines.stable_diffusion import StableDiffusionPipelineOutput
 from diffusers.pipelines.stable_diffusion.safety_checker import StableDiffusionSafetyChecker
 from diffusers.utils import BaseOutput
 from diffusers.models.attention import BasicTransformerBlock
-from diffusers.models.unet_2d_blocks import CrossAttnDownBlock2D, CrossAttnUpBlock2D, DownBlock2D, UpBlock2D
+# --- diffusers 0.29+ relocated modules; keep old imports as fallback for <=0.28 ---
+try:
+    # diffusers >= 0.29
+    from diffusers.models.unets.unet_2d_blocks import (
+        CrossAttnDownBlock2D, CrossAttnUpBlock2D, DownBlock2D, UpBlock2D
+    )
+except ModuleNotFoundError:  # pragma: no cover
+    from diffusers.models.unet_2d_blocks import (  # <= 0.28
+        CrossAttnDownBlock2D, CrossAttnUpBlock2D, DownBlock2D, UpBlock2D
+    )
+
+try:
+    # diffusers >= 0.29
+    from diffusers.models.unets.unet_2d_condition import (
+        UNet2DConditionModel, UNet2DConditionOutput
+    )
+except ModuleNotFoundError:  # pragma: no cover
+    from diffusers.models.unet_2d_condition import (  # <= 0.28
+        UNet2DConditionModel, UNet2DConditionOutput
+    )
+
+try:
+    # diffusers >= 0.29
+    from diffusers.models.transformers.dual_transformer_2d import DualTransformer2DModel
+except ModuleNotFoundError:  # pragma: no cover
+    # very old paths (kept for completeness)
+    from diffusers.models.dual_transformer_2d import DualTransformer2DModel
 from diffusers.pipelines.stable_diffusion.pipeline_stable_diffusion import rescale_noise_cfg
 
 from diffusers.utils.torch_utils import randn_tensor

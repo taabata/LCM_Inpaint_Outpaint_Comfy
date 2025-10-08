@@ -89,6 +89,8 @@ cd LCM_Inpaint-Outpaint_Comfy
 pip install -r requirements.txt
 ```
 
+> Tested with diffusers 0.35.1 (released September 2025). The node falls back to legacy imports for diffusers 0.28 and earlier, but you should upgrade to 0.29+ for the best experience.
+
 Download the model in diffusers format from https://huggingface.co/SimianLuo/LCM_Dreamshaper_v7/tree/main and place it inside model/diffusers folder in your ComfyUI directory. (The name of the model folder should be "LCM_Dreamshaper_v7")
 
 Load the workflow by choosing the .json file for inpainting or outpainting.
